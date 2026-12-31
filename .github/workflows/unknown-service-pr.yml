@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   propose-service-entry:
-    if: contains(github.event.issue.labels.*.name, 'unknown-service')
+    if: contains(github.event.issue.labels.*.name, 'unknown-service') || startsWith(github.event.issue.title, '[Bilinmeyen Servis]')
     runs-on: ubuntu-latest
 
     steps:
