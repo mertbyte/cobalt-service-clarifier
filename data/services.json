@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-31T00:00:00Z",
+  "services": {
+    "DiagTrack": {
+      "display_name": "Bağlı Kullanıcı Deneyimleri ve Telemetrisi",
+      "category": "Telemetri",
+      "risk": "safe",
+      "summary": "Microsoft'a sistem kullanım verileri ve hata raporları gönderir.",
+      "who_can_disable": "Windows telemetrisini istemeyen tüm ev kullanıcıları ve oyuncular güvenle kapatabilir.",
+      "estimated_ram_mb": 35,
+      "default_startup": "Auto"
+    },
+    "dmwappushservice": {
+      "display_name": "Cihaz Yönetimi Kablosuz Uygulama Protokolü",
+      "category": "Telemetri",
+      "risk": "safe",
+      "summary": "WAP mesaj yönlendirme ve telemetri veri iletimine yardımcı olan eski bir servis.",
+      "who_can_disable": "Şirket içi MDM kullanmayan tüm bireysel kullanıcılar kapatabilir.",
+      "estimated_ram_mb": 8,
+      "default_startup": "Manual"
+    },
+    "SysMain": {
+      "display_name": "SysMain (eski adıyla Superfetch)",
+      "category": "Performans",
+      "risk": "safe",
+      "summary": "Sık kullandığınız uygulamaları önceden RAM'e yükleyerek açılışı hızlandırmaya çalışır.",
+      "who_can_disable": "SSD kullanan ve düşük RAM'e sahip (8 GB veya altı) sistemlerde kapatılması disk/RAM kullanımını düşürür. HDD kullananlar açık bırakabilir.",
+      "estimated_ram_mb": 60,
+      "default_startup": "Auto"
+    },
+    "Fax": {
+      "display_name": "Faks",
+      "category": "Ofis",
+      "risk": "safe",
+      "summary": "Bilgisayar üzerinden faks gönderip almayı sağlar.",
+      "who_can_disable": "Faks modem kullanmayan herkes güvenle devre dışı bırakabilir.",
+      "estimated_ram_mb": 5,
+      "default_startup": "Manual"
+    },
+    "MapsBroker": {
+      "display_name": "İndirilen Haritalar Yöneticisi",
+      "category": "Uygulama",
+      "risk": "safe",
+      "summary": "Windows Haritalar uygulaması için çevrimdışı harita verilerini arka planda günceller.",
+      "who_can_disable": "Windows Haritalar uygulamasını kullanmayan herkes kapatabilir.",
+      "estimated_ram_mb": 10,
+      "default_startup": "Auto"
+    },
+    "RemoteRegistry": {
+      "display_name": "Uzak Kayıt Defteri",
+      "category": "Güvenlik",
+      "risk": "safe",
+      "summary": "Uzak bilgisayarlardaki kullanıcıların bu cihazın kayıt defterini düzenlemesine izin verir.",
+      "who_can_disable": "Bireysel kullanıcılar güvenlik için kesinlikle kapatabilir.",
+      "estimated_ram_mb": 4,
+      "default_startup": "Disabled"
+    },
+    "RetailDemo": {
+      "display_name": "Perakende Demo Hizmeti",
+      "category": "Gereksiz",
+      "risk": "safe",
+      "summary": "Mağazalardaki teşhir bilgisayarlarını demo modunda çalıştırır.",
+      "who_can_disable": "Tüm ev ve iş kullanıcıları güvenle kapatabilir.",
+      "estimated_ram_mb": 4,
+      "default_startup": "Manual"
+    },
+    "WMPNetworkSvc": {
+      "display_name": "Windows Media Player Ağ Paylaşım Hizmeti",
+      "category": "Medya",
+      "risk": "safe",
+      "summary": "Windows Media Player kütüphanesini ev ağındaki diğer cihazlarla paylaşır.",
+      "who_can_disable": "Ağ üzerinden DLNA/WMP medya paylaşımı yapmayanlar kapatabilir.",
+      "estimated_ram_mb": 12,
+      "default_startup": "Manual"
+    },
+    "WerSvc": {
+      "display_name": "Windows Hata Raporlama Hizmeti",
+      "category": "Telemetri",
+      "risk": "safe",
+      "summary": "Bir program çöktüğünde hata raporunu toplayıp Microsoft'a göndermeye çalışır.",
+      "who_can_disable": "Çökme raporu göndermek istemeyen kullanıcılar kapatabilir.",
+      "estimated_ram_mb": 8,
+      "default_startup": "Manual"
+    },
+    "PcaSvc": {
+      "display_name": "Program Uyumluluk Yardımcısı Hizmeti",
+      "category": "Sistem",
+      "risk": "caution",
+      "summary": "Eski program ve oyunların uyumluluk sorunlarını izleyip otomatik düzeltme önerir.",
+      "who_can_disable": "Sadece modern uygulamalar kullananlar kapatabilir; eski oyun oynayanlar açık bırakmalı.",
+      "estimated_ram_mb": 12,
+      "default_startup": "Auto"
+    },
+    "WSearch": {
+      "display_name": "Windows Search",
+      "category": "Arama",
+      "risk": "caution",
+      "summary": "Dosyalarınızı ve e-postalarınızı arka planda indeksleyerek Başlat menüsünde hızlı arama sağlar.",
+      "who_can_disable": "Dosya aramayı nadir kullananlar veya SSD disk yazımını azaltmak isteyenler kapatabilir. Ancak Başlat menüsünde arama yavaşlar.",
+      "estimated_ram_mb": 85,
+      "default_startup": "Auto"
+    },
+    "Spooler": {
+      "display_name": "Yazdırma Biriktiricisi",
+      "category": "Donanım",
+      "risk": "caution",
+      "summary": "Yazıcıya gönderilen belgeleri kuyruğa alır ve yazdırır.",
+      "who_can_disable": "Bilgisayarında yazıcı veya PDF yazıcı kullanmayanlar kapatabilir. Yazıcınız varsa açık bırakın.",
+      "estimated_ram_mb": 18,
+      "default_startup": "Auto"
+    },
+    "bthserv": {
+      "display_name": "Bluetooth Destek Hizmeti",
+      "category": "Donanım",
+      "risk": "caution",
+      "summary": "Bluetooth kulaklık, fare ve diğer kablosuz cihazların bağlantısını yönetir.",
+      "who_can_disable": "Bluetooth donanımı olmayan veya kullanmayan masaüstü PC sahipleri kapatabilir.",
+      "estimated_ram_mb": 10,
+      "default_startup": "Manual"
+    },
+    "XblAuthManager": {
+      "display_name": "Xbox Live Kimlik Doğrulama Yöneticisi",
+      "category": "Oyun",
+      "risk": "caution",
+      "summary": "Xbox uygulaması ve Game Pass oyunları için hesap doğrulaması sağlar.",
+      "who_can_disable": "Xbox / Microsoft Store oyunlarını hiç kullanmayanlar kapatabilir. Game Pass kullananlar açık bırakmalı.",
+      "estimated_ram_mb": 10,
+      "default_startup": "Manual"
+    },
+    "XblGameSave": {
+      "display_name": "Xbox Live Oyun Kaydetme",
+      "category": "Oyun",
+      "risk": "caution",
+      "summary": "Xbox oyunlarındaki kayıt dosyalarını buluta yedekler.",
+      "who_can_disable": "Xbox ekosistemi dışında (yalnızca Steam/Epic) oynayanlar kapatabilir.",
+      "estimated_ram_mb": 6,
+      "default_startup": "Manual"
+    },
+    "XboxNetApiSvc": {
+      "display_name": "Xbox Live Ağ Hizmeti",
+      "category": "Oyun",
+      "risk": "caution",
+      "summary": "Xbox çok oyunculu (multiplayer) ağ bağlantılarını yönetir.",
+      "who_can_disable": "Xbox/Game Pass online oyun oynamayanlar kapatabilir.",
+      "estimated_ram_mb": 6,
+      "default_startup": "Manual"
+    },
+    "WbioSrvc": {
+      "display_name": "Windows Biyometrik Hizmeti",
+      "category": "Güvenlik",
+      "risk": "caution",
+      "summary": "Parmak izi okuyucu ve yüz tanıma (Windows Hello) ile giriş yapılmasını sağlar.",
+      "who_can_disable": "Parmak izi veya yüz tanıma kullanmayanlar kapatabilir.",
+      "estimated_ram_mb": 12,
+      "default_startup": "Manual"
+    },
+    "TabletInputService": {
+      "display_name": "Dokunmatik Klavye ve El Yazısı Paneli Hizmeti",
+      "category": "Donanım",
+      "risk": "caution",
+      "summary": "Dokunmatik ekran, dijital kalem ve ekran klavyesi işlevlerini destekler.",
+      "who_can_disable": "Dokunmatik ekran veya çizim tableti olmayan masaüstü kullanıcıları kapatabilir.",
+      "estimated_ram_mb": 10,
+      "default_startup": "Manual"
+    },
+    "wuauserv": {
+      "display_name": "Windows Update",
+      "category": "Sistem",
+      "risk": "caution",
+      "summary": "Windows güvenlik ve özellik güncellemelerini indirip yükler.",
+      "who_can_disable": "Kısa süreliğine manuel yapılabilir ancak güvenlik yamalarını kaçırmamak için uzun süre kapalı bırakılmamalıdır.",
+      "estimated_ram_mb": 45,
+      "default_startup": "Manual"
+    },
+    "RpcSs": {
+      "display_name": "Uzaktan Yordam Çağrısı (RPC)",
+      "category": "Çekirdek",
+      "risk": "critical",
+      "summary": "Windows'un temel sistem bileşenlerinin birbirleriyle iletişim kurmasını sağlar.",
+      "who_can_disable": "Kimse kapatmamalıdır. Devre dışı bırakılırsa sistem açılamaz veya kilitlenir.",
+      "estimated_ram_mb": 20,
+      "default_startup": "Auto"
+    },
+    "DcomLaunch": {
+      "display_name": "DCOM Sunucu İşlem Başlatıcısı",
+      "category": "Çekirdek",
+      "risk": "critical",
+      "summary": "Temel Windows servislerini ve COM/DCOM nesnelerini başlatır.",
+      "who_can_disable": "Kimse kapatmamalıdır. Kapatılması kritik sistem çökmesine yol açar.",
+      "estimated_ram_mb": 18,
+      "default_startup": "Auto"
+    },
+    "WinDefend": {
+      "display_name": "Microsoft Defender Virüsten Koruma",
+      "category": "Güvenlik",
+      "risk": "critical",
+      "summary": "Bilgisayarı virüs, fidye yazılımı ve zararlı yazılımlara karşı gerçek zamanlı korur.",
+      "who_can_disable": "Üçüncü parti güçlü bir antivirüs yoksa kesinlikle kapatılmamalıdır.",
+      "estimated_ram_mb": 140,
+      "default_startup": "Auto"
+    },
+    "Dhcp": {
+      "display_name": "DHCP İstemcisi",
+      "category": "Ağ",
+      "risk": "critical",
+      "summary": "Modeminizden veya ağdan otomatik IP adresi ve DNS bilgilerini alır.",
+      "who_can_disable": "Manuel statik IP kullanmayan herkes açık bırakmalıdır; kapatılırsa internet kesilir.",
+      "estimated_ram_mb": 10,
+      "default_startup": "Auto"
+    },
+    "Dnscache": {
+      "display_name": "DNS İstemcisi",
+      "category": "Ağ",
+      "risk": "critical",
+      "summary": "Web sitesi adreslerini (DNS) önbelleğe alıp IP adreslerine çözer.",
+      "who_can_disable": "Kimse kapatmamalıdır; kapatılması internet bağlantısını ve ağ çözümlemesini bozar.",
+      "estimated_ram_mb": 12,
+      "default_startup": "Auto"
+    },
+    "EventLog": {
+      "display_name": "Windows Olay Günlüğü",
+      "category": "Çekirdek",
+      "risk": "critical",
+      "summary": "Sistem ve uygulama hatalarını kaydeder; birçok Windows servisi bu hizmete bağlıdır.",
+      "who_can_disable": "Kimse kapatmamalıdır. Sorun gidermeyi imkansız kılar ve başka servisleri bozar.",
+      "estimated_ram_mb": 25,
+      "default_startup": "Auto"
+    },
+    "CryptSvc": {
+      "display_name": "Şifreleme Hizmetleri",
+      "category": "Güvenlik",
+      "risk": "critical",
+      "summary": "Windows dosyalarının ve güncellemelerinin dijital imzalarını doğrular.",
+      "who_can_disable": "Kimse kapatmamalıdır. Windows Update, sertifikalar ve güvenli bağlantılar bozulur.",
+      "estimated_ram_mb": 18,
+      "default_startup": "Auto"
+    },
+    "PlugPlay": {
+      "display_name": "Tak ve Kullan",
+      "category": "Çekirdek",
+      "risk": "critical",
+      "summary": "USB, fare, klavye ve diğer donanımların otomatik tanınmasını sağlar.",
+      "who_can_disable": "Kimse kapatmamalıdır. Donanım algılama tamamen bozulur.",
+      "estimated_ram_mb": 10,
+      "default_startup": "Manual"
+    },
+    "AudioSrv": {
+      "display_name": "Windows Ses",
+      "category": "Medya",
+      "risk": "critical",
+      "summary": "Bilgisayarın tüm ses giriş ve çıkışlarını yönetir.",
+      "who_can_disable": "Kimse kapatmamalıdır; kapatılırsa bilgisayardan hiç ses çıkmaz.",
+      "estimated_ram_mb": 18,
+      "default_startup": "Auto"
+    },
+    "Power": {
+      "display_name": "Güç",
+      "category": "Çekirdek",
+      "risk": "critical",
+      "summary": "Uyku modu, pil yönetimi ve güç planlarını yönetir.",
+      "who_can_disable": "Kimse kapatmamalıdır.",
+      "estimated_ram_mb": 8,
+      "default_startup": "Auto"
+    },
+    "mpssvc": {
+      "display_name": "Windows Defender Güvenlik Duvarı",
+      "category": "Güvenlik",
+      "risk": "critical",
+      "summary": "İstenmeyen ağ bağlantılarını engelleyerek bilgisayarı saldırılara karşı korur.",
+      "who_can_disable": "Başka bir güvenlik duvarı kullanılmıyorsa kesinlikle açık kalmalıdır.",
+      "estimated_ram_mb": 22,
+      "default_startup": "Auto"
+    }
+  }
+}

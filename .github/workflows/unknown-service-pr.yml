@@ -1,0 +1,156 @@
+name: Unknown Service AI Pull Request
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  propose-service-entry:
+    if: contains(github.event.issue.labels.*.name, 'unknown-service')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate candidate services.json entry via free-tier AI (Gemini + Groq fallback)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
+          GROQ_MODEL: "qwen/qwen3.8-27b"
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python - << 'EOF'
+          import json, os, re, urllib.error, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          SYSTEM_PROMPT = (
+              "You are a Windows internals expert helping maintain a Turkish end-user Windows service database. "
+              "Return ONLY valid JSON with keys: display_name, category, risk (one of safe, caution, critical), "
+              "summary (Turkish, clear 1 sentence), who_can_disable (Turkish, practical guidance), "
+              "estimated_ram_mb (integer), default_startup (Auto, Manual, or Disabled). "
+              "When unsure, default risk to 'caution'."
+          )
+
+          def call_gemini(payload: dict, api_key: str, model: str) -> dict:
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+              body = json.dumps({
+                  "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+                  "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
+                  "generationConfig": {
+                      "responseMimeType": "application/json",
+                      "temperature": 0.2,
+                  },
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  url,
+                  data=body,
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              text = data["candidates"][0]["content"]["parts"][0]["text"]
+              return json.loads(text)
+
+          def call_groq(payload: dict, api_key: str, model: str) -> dict:
+              url = "https://api.groq.com/openai/v1/chat/completions"
+              body = json.dumps({
+                  "model": model,
+                  "response_format": {"type": "json_object"},
+                  "temperature": 0.2,
+                  "messages": [
+                      {"role": "system", "content": SYSTEM_PROMPT},
+                      {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+                  ],
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  url,
+                  data=body,
+                  headers={
+                      "Content-Type": "application/json",
+                      "Authorization": f"Bearer {api_key}",
+                  },
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              return json.loads(data["choices"][0]["message"]["content"])
+
+          issue_body = os.environ.get("ISSUE_BODY", "")
+          match = re.search(r"```json\s*(\{.*?\})\s*```", issue_body, re.S)
+          if not match:
+              raise SystemExit("Issue body does not contain a JSON metadata block.")
+
+          payload = json.loads(match.group(1))
+          service_name = str(payload.get("service_name", "")).strip()
+          if not service_name:
+              raise SystemExit("Missing service_name in payload.")
+
+          gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+          if not gemini_key and not groq_key:
+              raise SystemExit("Configure GEMINI_API_KEY and/or GROQ_API_KEY in repository secrets.")
+
+          entry = None
+          used_provider = ""
+          errors = []
+
+          if gemini_key:
+              try:
+                  model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+                  entry = call_gemini(payload, gemini_key, model)
+                  used_provider = f"Google Gemini ({model})"
+              except (urllib.error.HTTPError, urllib.error.URLError, KeyError, json.JSONDecodeError) as exc:
+                  errors.append(f"Gemini error: {exc}")
+
+          if entry is None and groq_key:
+              try:
+                  model = os.environ.get("GROQ_MODEL", "qwen/qwen3.8-27b")
+                  entry = call_groq(payload, groq_key, model)
+                  used_provider = f"Groq ({model})"
+              except (urllib.error.HTTPError, urllib.error.URLError, KeyError, json.JSONDecodeError) as exc:
+                  errors.append(f"Groq error: {exc}")
+
+          if entry is None:
+              raise SystemExit("All AI providers failed: " + " | ".join(errors))
+
+          required = {"display_name", "category", "risk", "summary", "who_can_disable", "estimated_ram_mb", "default_startup"}
+          if not required.issubset(entry.keys()) or entry["risk"] not in {"safe", "caution", "critical"}:
+              raise SystemExit(f"Invalid AI response schema from {used_provider}: {entry}")
+
+          db_path = Path("data/services.json")
+          db = json.loads(db_path.read_text(encoding="utf-8"))
+          db["services"][service_name] = entry
+          db["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          db_path.write_text(json.dumps(db, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Updated data/services.json with {service_name} using {used_provider}")
+          EOF
+
+      - name: Create Pull Request (Human-in-the-Loop, No Auto-Merge)
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore(db): propose entry for issue #${{ github.event.issue.number }}"
+          branch: "service-bot/issue-${{ github.event.issue.number }}"
+          title: "Servis Ekleme Önerisi: ${{ github.event.issue.title }}"
+          body: |
+            Bu Pull Request, #${{ github.event.issue.number }} numaralı anonim **bilinmeyen servis** bildirimi üzerine otomatik oluşturuldu.
+
+            **İnsan Onayı Gerekli (Human-in-the-Loop):** Lütfen risk derecesini (`safe` / `caution` / `critical`) ve Türkçe açıklamayı gözden geçirip onayladıktan sonra `main` dalına merge edin. Merge edildiğinde CDN verisi tüm kullanıcılar için güncellenir.
+          labels: |
+            db-update
+            needs-review
