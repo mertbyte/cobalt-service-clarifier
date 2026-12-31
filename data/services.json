@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-31T00:00:00Z",
+  "updated_at": "2026-12-31T13:10:33Z",
   "services": {
     "DiagTrack": {
       "display_name": "Bağlı Kullanıcı Deneyimleri ve Telemetrisi",
@@ -271,6 +271,15 @@
       "who_can_disable": "Başka bir güvenlik duvarı kullanılmıyorsa kesinlikle açık kalmalıdır.",
       "estimated_ram_mb": 22,
       "default_startup": "Auto"
+    },
+    "Appinfo": {
+      "display_name": "Uygulama Bilgileri",
+      "category": "Sistem",
+      "risk": "critical",
+      "summary": "Uygulamaların yönetici haklarıyla (Yönetici olarak çalıştır) çalıştırılmasını sağlayan kritik bir Windows bileşenidir.",
+      "who_can_disable": "Kesinlikle devre dışı bırakılmamalıdır, aksi takdirde hiçbir program yönetici izni gerektiren işlemleri yapamaz.",
+      "estimated_ram_mb": 5,
+      "default_startup": "Manual"
     }
   }
 }
